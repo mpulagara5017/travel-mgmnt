@@ -1,0 +1,98 @@
+TOUR & EVENT MANAGEMENT MVP - FEATURE LIST
+,,,,,,
+Module,Feature,Description,Priority,Complexity,Status,Notes
+,,,,,,
+HOME PAGE,,,,,,
+,Hero Banner,Rotating carousel with CTA buttons,High,Medium,MVP,CMS managed
+,Featured Tours,4-6 highlighted tours in grid,High,Low,MVP,Admin selectable
+,Quick Search,Search bar with location/date/guests,High,Medium,MVP,Autocomplete enabled
+,Why Choose Us,Value proposition section,Medium,Low,MVP,Static content
+,Testimonials,Customer reviews carousel,Medium,Low,MVP,Admin managed
+,Newsletter,Email subscription form,Low,Low,MVP,SendGrid integration
+,Footer,Links and contact info,High,Low,MVP,CMS managed
+,,,,,,
+TOUR LISTING,,,,,,
+,Tour Grid,Responsive card layout,High,Medium,MVP,Grid/List toggle
+,Text Search,Search by name/description/location,High,Medium,MVP,Full-text search
+,Category Filter,Multi-select categories,High,Low,MVP,Checkbox list
+,Price Filter,Min-max range slider,High,Medium,MVP,Dual slider
+,Date Filter,Date range picker,High,Medium,MVP,Calendar component
+,Duration Filter,Radio button options,Medium,Low,MVP,Half-day to 7+ days
+,Rating Filter,Star rating filter,Medium,Low,MVP,3+ to 5 stars
+,Location Filter,Searchable dropdown,Medium,Low,MVP,All destinations
+,Sort Options,Multiple sort criteria,High,Low,MVP,8 sort options
+,Pagination,Page navigation,High,Low,MVP,12/24/48 per page
+,URL State,Shareable filter URLs,Medium,Medium,MVP,Query parameters
+,,,,,,
+TOUR DETAILS,,,,,,
+,Image Gallery,Main image + thumbnails,High,Medium,MVP,Lightbox view
+,Tour Info,Title/location/duration/rating,High,Low,MVP,Quick facts section
+,Description,Rich text content,High,Low,MVP,HTML support
+,Itinerary,Day-by-day breakdown,High,Medium,MVP,Timeline view
+,Inclusions,What's included/excluded,High,Low,MVP,Icon list
+,Availability Calendar,Month view calendar,High,High,MVP,Real-time availability
+,Pricing Display,Age-based pricing,High,Medium,MVP,Dynamic calculation
+,Booking Widget,Date/guest selection,High,High,MVP,Sticky sidebar
+,Reviews,Customer reviews list,Medium,Medium,MVP,Load more pagination
+,Related Tours,Recommended tours,Low,Low,Post-MVP,Algorithm based
+,,,,,,
+BOOKING SYSTEM,,,,,,
+,Date Selection,Calendar date picker,High,Medium,MVP,Available dates only
+,Time Selection,Time slot picker,High,Low,MVP,Multiple slots/day
+,Guest Selection,Adults/children/infants,High,Medium,MVP,Age-based pricing
+,Price Calculator,Dynamic price display,High,High,MVP,Real-time calculation
+,Customer Form,Contact details capture,High,Medium,MVP,Validation included
+,Guest Details,Additional guest names,Medium,Low,MVP,Optional fields
+,Special Requests,Text area for notes,Low,Low,MVP,Free text
+,Terms Acceptance,Checkbox agreement,High,Low,MVP,Required field
+,Booking Summary,Review before payment,High,Low,MVP,Editable
+,,,,,,
+PAYMENT,,,,,,
+,Stripe Integration,Card payment processing,High,High,MVP,PCI compliant
+,Card Payment,Credit/debit cards,High,High,MVP,Visa/MC/Amex
+,Apple Pay,Digital wallet,High,Medium,MVP,Stripe integration
+,Google Pay,Digital wallet,High,Medium,MVP,Stripe integration
+,Payment Confirmation,Success/failure handling,High,Medium,MVP,Status updates
+,Webhook Handling,Payment notifications,High,High,MVP,Async processing
+,Refund Processing,Cancellation refunds,High,Medium,MVP,Admin initiated
+,,,,,,
+NOTIFICATIONS,,,,,,
+,Booking Confirmation,Email notification,High,Medium,MVP,Template based
+,Payment Receipt,Transaction details,High,Low,MVP,PDF attachment
+,WhatsApp Confirmation,Instant message,High,Medium,MVP,Twilio integration
+,Booking Reminder,24hr before reminder,Medium,Medium,MVP,Scheduled job
+,Cancellation Notice,Cancellation email,High,Low,MVP,Refund details
+,Push Notifications,Mobile alerts,Medium,Medium,Post-MVP,Firebase FCM
+,,,,,,
+ADMIN PANEL,,,,,,
+,Dashboard,Stats and charts,High,Medium,MVP,Key metrics
+,Tour Management,CRUD operations,High,High,MVP,Full management
+,Schedule Management,Calendar view,High,High,MVP,Bulk creation
+,Booking Management,View/edit bookings,High,Medium,MVP,Status updates
+,Customer Management,Customer list,Medium,Low,MVP,Search/filter
+,Pricing Management,Price configuration,High,Medium,MVP,Tiers/seasonal
+,Content Management,Homepage content,High,Medium,MVP,Banners/featured
+,Inquiry Management,Contact submissions,Medium,Low,MVP,Reply function
+,Reports,Booking/revenue reports,Medium,Medium,Post-MVP,Export options
+,User Management,Admin users,High,Medium,MVP,Role-based
+,,,,,,
+SEO & ANALYTICS,,,,,,
+,Meta Tags,Dynamic SEO tags,High,Low,MVP,Per page
+,Sitemap,Auto-generated XML,Medium,Low,MVP,Daily update
+,Schema Markup,Structured data,Medium,Medium,MVP,Tour schema
+,Google Analytics,GA4 integration,High,Low,MVP,Event tracking
+,Google Tag Manager,Tag management,Medium,Low,MVP,Central config
+,,,,,,
+SECURITY,,,,,,
+,User Authentication,Email/password login,High,Medium,MVP,ASP.NET Identity
+,Social Login,Google/Facebook,High,Medium,MVP,OAuth 2.0
+,Admin MFA,Two-factor auth,High,Medium,MVP,TOTP based
+,Password Reset,Self-service recovery,High,Low,MVP,Email link
+,Role Authorization,Role-based access,High,Medium,MVP,Admin/Customer
+,Session Management,Secure sessions,High,Medium,MVP,JWT tokens
+,,,,,,
+MOBILE FEATURES,,,,,,
+,Responsive Design,All screen sizes,High,Medium,MVP,Mobile-first
+,Touch Gestures,Swipe/pinch support,Medium,Medium,MVP,Gallery/calendar
+,Offline Mode,Basic offline support,Low,High,Post-MVP,Cached data
+,Deep Linking,App link handling,Medium,Medium,Post-MVP,Navigation

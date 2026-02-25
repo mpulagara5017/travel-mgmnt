@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-nextjs
+  namespace: travel-mgmt
+  labels:
+    app: frontend-nextjs
+    tier: frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: frontend-nextjs
+  template:
+    metadata:
+      labels:
+        app: frontend-nextjs
+        tier: frontend
+    spec:
+      containers:
+      - name: nextjs
+        image: <your-acr>.azurecr.io/travel-frontend-nextjs:latest
+        ports:
+        - containerPort: 3000
+          name: http
+        env:
+        - name: NODE_ENV
+          value: "production"
+        - name: NEXT_PUBLIC_API_URL
+          valueFrom:
+            configMapKeyRef:
+              name: travel-mgmt-config
+              key: NEXT_PUBLIC_API_URL
+        - name: NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
+          value: "pk_live_your_publishable_key"
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "1Gi"
+            cpu: "1000m"
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 3000
+          initialDelaySeconds: 10
+          periodSeconds: 5
+      imagePullSecrets:
+      - name: acr-secret

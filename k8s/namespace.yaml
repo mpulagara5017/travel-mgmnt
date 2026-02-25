@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: travel-mgmt
+  labels:
+    name: travel-mgmt
+    environment: production

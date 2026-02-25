@@ -1,0 +1,67 @@
+TOUR & EVENT MANAGEMENT MVP - TECHNOLOGY STACK
+,,,
+Category,Technology,Version,Purpose
+,,,
+FRONTEND,,,
+,React Native,0.73+,Cross-platform mobile & web application
+,Tailwind CSS,3.4+,Utility-first CSS framework
+,TypeScript,5.x,Type-safe JavaScript
+,React Navigation,6.x,Navigation library
+,Axios,1.6+,HTTP client for API calls
+,React Query,5.x,Server state management
+,Zustand,4.x,Client state management
+,React Hook Form,7.x,Form handling
+,Zod,3.x,Schema validation
+,date-fns,3.x,Date manipulation
+,Stripe React Native,0.35+,Payment integration
+,Expo,50+,Development platform (optional)
+,,,
+BACKEND,,,
+,ASP.NET Core,8.0 LTS,Web API framework
+,C#,12,Programming language
+,Entity Framework Core,8.0,ORM for database
+,ASP.NET Core Identity,8.0,Authentication & authorization
+,FluentValidation,11.x,Input validation
+,AutoMapper,13.x,Object mapping
+,MediatR,12.x,CQRS pattern implementation
+,Serilog,3.x,Structured logging
+,Hangfire,1.8+,Background job processing
+,Swashbuckle,6.x,Swagger/OpenAPI documentation
+,,,
+DATABASE,,,
+,PostgreSQL,16,Primary relational database
+,Npgsql,8.x,.NET PostgreSQL driver
+,Redis,7.x,Caching & session management
+,,,
+CLOUD SERVICES,,,
+,Azure App Service,-,Web hosting
+,Azure Database for PostgreSQL,-,Managed PostgreSQL
+,Azure Blob Storage,-,File/image storage
+,Azure CDN,-,Content delivery network
+,Azure Redis Cache,-,Managed Redis
+,Application Insights,-,Monitoring & analytics
+,Azure Key Vault,-,Secrets management
+,,,
+PAYMENT,,,
+,Stripe,.NET SDK,Payment processing
+,Stripe Elements,-,Secure payment UI
+,Stripe Webhooks,-,Payment notifications
+,,,
+NOTIFICATIONS,,,
+,SendGrid,-,Transactional emails
+,Twilio,-,WhatsApp notifications
+,Firebase Cloud Messaging,-,Push notifications (mobile)
+,,,
+DEVELOPMENT TOOLS,,,
+,Visual Studio 2022,-,Backend IDE
+,VS Code,-,Frontend IDE
+,Git,-,Version control
+,GitHub/Azure DevOps,-,Repository & CI/CD
+,Postman,-,API testing
+,pgAdmin,-,PostgreSQL management
+,,,
+TESTING,,,
+,xUnit,-,Unit testing (.NET)
+,Jest,-,Unit testing (React)
+,React Testing Library,-,Component testing
+,Playwright,-,E2E testing

@@ -1,0 +1,131 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-api
+  namespace: travel-mgmt
+  labels:
+    app: backend-api
+    tier: backend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: backend-api
+  template:
+    metadata:
+      labels:
+        app: backend-api
+        tier: backend
+    spec:
+      containers:
+      - name: api
+        image: <your-acr>.azurecr.io/travel-backend-api:latest
+        ports:
+        - containerPort: 5000
+          name: http
+        env:
+        - name: ASPNETCORE_ENVIRONMENT
+          valueFrom:
+            configMapKeyRef:
+              name: travel-mgmt-config
+              key: ASPNETCORE_ENVIRONMENT
+        - name: ConnectionStrings__DefaultConnection
+          value: "Server=$(SQL_SERVER_HOST),$(SQL_SERVER_PORT);Database=$(SQL_SERVER_DATABASE);User Id=sa;Password=$(SQL_SERVER_PASSWORD);TrustServerCertificate=True;"
+        - name: SQL_SERVER_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: travel-mgmt-config
+              key: SQL_SERVER_HOST
+        - name: SQL_SERVER_PORT
+          valueFrom:
+            configMapKeyRef:
+              name: travel-mgmt-config
+              key: SQL_SERVER_PORT
+        - name: SQL_SERVER_DATABASE
+          valueFrom:
+            configMapKeyRef:
+              name: travel-mgmt-config
+              key: SQL_SERVER_DATABASE
+        - name: SQL_SERVER_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: travel-mgmt-secrets
+              key: SQL_SERVER_PASSWORD
+        - name: ConnectionStrings__RedisConnection
+          value: "$(REDIS_HOST):$(REDIS_PORT),password=$(REDIS_PASSWORD)"
+        - name: REDIS_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: travel-mgmt-config
+              key: REDIS_HOST
+        - name: REDIS_PORT
+          valueFrom:
+            configMapKeyRef:
+              name: travel-mgmt-config
+              key: REDIS_PORT
+        - name: REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: travel-mgmt-secrets
+              key: REDIS_PASSWORD
+        - name: Stripe__SecretKey
+          valueFrom:
+            secretKeyRef:
+              name: travel-mgmt-secrets
+              key: STRIPE_SECRET_KEY
+        - name: Stripe__WebhookSecret
+          valueFrom:
+            secretKeyRef:
+              name: travel-mgmt-secrets
+              key: STRIPE_WEBHOOK_SECRET
+        - name: SendGrid__ApiKey
+          valueFrom:
+            secretKeyRef:
+              name: travel-mgmt-secrets
+              key: SENDGRID_API_KEY
+        - name: JWT__Secret
+          valueFrom:
+            secretKeyRef:
+              name: travel-mgmt-secrets
+              key: JWT_SECRET
+        - name: JWT__Issuer
+          valueFrom:
+            configMapKeyRef:
+              name: travel-mgmt-config
+              key: JWT__Issuer
+        - name: JWT__Audience
+          valueFrom:
+            configMapKeyRef:
+              name: travel-mgmt-config
+              key: JWT__Audience
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "500m"
+          limits:
+            memory: "2Gi"
+            cpu: "2000m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 5000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /health/ready
+            port: 5000
+          initialDelaySeconds: 15
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 3
+        volumeMounts:
+        - name: logs
+          mountPath: /app/logs
+      volumes:
+      - name: logs
+        emptyDir: {}
+      imagePullSecrets:
+      - name: acr-secret

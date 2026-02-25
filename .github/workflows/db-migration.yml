@@ -1,0 +1,39 @@
+name: Database Migration
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Target environment'
+        required: true
+        type: choice
+        options:
+          - staging
+          - production
+
+jobs:
+  migrate-database:
+    runs-on: ubuntu-latest
+    environment: ${{ github.event.inputs.environment }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Install EF Core tools
+        run: dotnet tool install --global dotnet-ef
+
+      - name: Run migrations
+        working-directory: ./backend
+        env:
+          CONNECTION_STRING: ${{ secrets.SQL_CONNECTION_STRING }}
+        run: |
+          dotnet ef database update --connection "$CONNECTION_STRING"
+
+      - name: Verify migration
+        run: |
+          echo "Migration completed successfully for ${{ github.event.inputs.environment }}"

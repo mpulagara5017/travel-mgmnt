@@ -1,0 +1,115 @@
+version: '3.8'
+
+services:
+  # Next.js Frontend
+  frontend-nextjs:
+    build:
+      context: ./nextjs-frontend
+      dockerfile: Dockerfile
+    container_name: travel-frontend-nextjs
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:5000
+      - NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=${STRIPE_PUBLISHABLE_KEY}
+    depends_on:
+      - backend-api
+    networks:
+      - travel-network
+    restart: unless-stopped
+
+  # React Frontend
+  frontend-react:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: travel-frontend-react
+    ports:
+      - "3001:80"
+    depends_on:
+      - backend-api
+    networks:
+      - travel-network
+    restart: unless-stopped
+
+  # Backend API
+  backend-api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: travel-backend-api
+    ports:
+      - "5000:5000"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=sql-server;Database=TravelMgmt;User Id=sa;Password=${SQL_SERVER_PASSWORD};TrustServerCertificate=True;
+      - ConnectionStrings__RedisConnection=redis:6379
+      - Stripe__SecretKey=${STRIPE_SECRET_KEY}
+      - Stripe__WebhookSecret=${STRIPE_WEBHOOK_SECRET}
+      - SendGrid__ApiKey=${SENDGRID_API_KEY}
+      - SendGrid__FromEmail=noreply@travelapp.com
+      - Twilio__AccountSid=${TWILIO_ACCOUNT_SID}
+      - Twilio__AuthToken=${TWILIO_AUTH_TOKEN}
+      - Twilio__WhatsAppNumber=${TWILIO_WHATSAPP_NUMBER}
+      - Azure__BlobStorage__ConnectionString=${AZURE_STORAGE_CONNECTION_STRING}
+      - JWT__Secret=${JWT_SECRET}
+      - JWT__Issuer=TravelMgmtAPI
+      - JWT__Audience=TravelMgmtClient
+    depends_on:
+      - sql-server
+      - redis
+    networks:
+      - travel-network
+    restart: unless-stopped
+    volumes:
+      - ./logs:/app/logs
+
+  # SQL Server Database
+  sql-server:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: travel-sql-server
+    ports:
+      - "1433:1433"
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=${SQL_SERVER_PASSWORD}
+      - MSSQL_PID=Developer
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    networks:
+      - travel-network
+    restart: unless-stopped
+    healthcheck:
+      test: /opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P "${SQL_SERVER_PASSWORD}" -Q "SELECT 1" || exit 1
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: travel-redis
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD}
+    volumes:
+      - redis_data:/data
+    networks:
+      - travel-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "--raw", "incr", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+networks:
+  travel-network:
+    driver: bridge
+
+volumes:
+  sqlserver_data:
+    driver: local
+  redis_data:
+    driver: local

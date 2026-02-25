@@ -1,0 +1,125 @@
+TOUR & EVENT MANAGEMENT MVP - SCREENS & COMPONENTS
+,,,,,
+MOBILE APP SCREENS,,,,,
+Screen Name,Description,Key Components,API Calls,Priority,Notes
+,,,,,
+PUBLIC SCREENS,,,,,
+Splash Screen,App loading screen,Logo / Loading animation,None,High,Brand identity
+Home Screen,Main landing page,Hero banner / Search bar / Featured tours / Categories,GET /tours/featured,High,Entry point
+Tour Listing,Browse all tours,Search bar / Filter drawer / Tour cards / Pagination,GET /tours + filters,High,Core feature
+Tour Details,Single tour view,Image gallery / Info / Itinerary / Calendar / Booking widget,GET /tours/{id},High,Core feature
+Booking - Date,Select date & time,Calendar / Time slots,GET /tours/{id}/availability,High,Booking flow step 1
+Booking - Guests,Select guests,Guest counter / Price breakdown,POST /bookings/calculate,High,Booking flow step 2
+Booking - Details,Customer info,Customer form / Additional guests,None (local),High,Booking flow step 3
+Booking - Payment,Payment screen,Order summary / Stripe payment form,POST /payments/create-intent,High,Booking flow step 4
+Booking Confirmation,Success screen,Confirmation details / PDF download / Share,GET /bookings/{ref},High,Post-booking
+Search Results,Search results,Filter chips / Results grid,GET /tours/search,High,Search feature
+Contact,Contact form,Form fields / Submit button,POST /inquiries,Medium,Support
+About,About company,Static content,None,Low,Informational
+,,,,,
+AUTH SCREENS,,,,,
+Login,User login,Email / Password / Social buttons,POST /auth/login,High,Authentication
+Register,User signup,Registration form / Terms checkbox,POST /auth/register,High,Authentication
+Forgot Password,Password recovery,Email input,POST /auth/forgot-password,High,Account recovery
+Reset Password,Set new password,Password fields,POST /auth/reset-password,High,Account recovery
+Profile,User profile,Profile info / Edit button,GET /auth/me,Medium,User account
+My Bookings,Booking history,Booking cards / Status filter,GET /bookings (user),Medium,User account
+Booking Details,Single booking view,Booking info / Cancel button,GET /bookings/{ref},Medium,User account
+,,,,,
+ADMIN SCREENS,,,,,
+Admin Login,Admin authentication,Email / Password / MFA,POST /admin/auth/login,High,Admin access
+Dashboard,Admin home,Stats cards / Charts / Recent bookings / Today's tours,GET /admin/dashboard/*,High,Admin overview
+Tours List,Manage tours,Table / Search / Filters / Actions,GET /admin/tours,High,Content management
+Tour Create,Add new tour,Multi-step form / Image upload,POST /admin/tours,High,Content management
+Tour Edit,Modify tour,Pre-filled form / Image management,PUT /admin/tours/{id},High,Content management
+Schedules,Calendar view,Monthly calendar / Bulk creation,GET /admin/schedules,High,Availability management
+Bookings List,All bookings,Table / Search / Status filter / Export,GET /admin/bookings,High,Booking management
+Booking Details,Single booking,Full details / Actions / Notes,GET /admin/bookings/{id},High,Booking management
+Customers List,Customer database,Table / Search / Stats,GET /admin/customers,Medium,Customer management
+Customer Details,Single customer,Profile / Booking history,GET /admin/customers/{id},Medium,Customer management
+Banners,Homepage banners,List / Reorder / Add/Edit,GET /admin/banners,High,Content CMS
+Categories,Manage categories,List / Add / Edit / Delete,GET /admin/categories,Medium,Configuration
+Locations,Manage locations,List / Add / Edit / Delete,GET /admin/locations,Medium,Configuration
+Inquiries,Contact submissions,List / Status / Reply,GET /admin/inquiries,Medium,Support
+Settings,System settings,Various configurations,Multiple,Low,Admin configuration
+,,,,,
+TOTAL SCREENS: 32,,,,,
+,,,,,
+,,,,,
+REUSABLE COMPONENTS,,,,,
+Component Name,Description,Used In,Props/Parameters,
+,,,,,
+NAVIGATION,,,,,
+Header,Top navigation bar,All screens,title / showBack / rightAction,
+TabBar,Bottom navigation,Main screens,activeTab / onTabChange,
+DrawerMenu,Side menu (admin),Admin screens,menuItems / onSelect,
+Breadcrumb,Navigation trail,Admin screens,items / onNavigate,
+,,,,,
+TOUR COMPONENTS,,,,,
+TourCard,Tour preview card,Listing / Home / Search,tour / onPress / variant,
+TourGrid,Grid of tour cards,Listing / Search,tours / columns / onLoadMore,
+ImageGallery,Photo carousel,Tour Details,images / onImagePress,
+AvailabilityCalendar,Date selection,Tour Details / Booking,availability / selectedDate / onSelect,
+TimeSlotPicker,Time selection,Booking,slots / selectedSlot / onSelect,
+PriceBreakdown,Price details,Tour Details / Booking,calculation / currency,
+ItineraryTimeline,Day by day view,Tour Details,items / expandable,
+InclusionsList,What's included,Tour Details,inclusions / exclusions,
+ReviewCard,Single review,Tour Details,review / compact,
+ReviewsList,Reviews with load more,Tour Details,reviews / onLoadMore,
+StarRating,Rating display/input,Multiple,rating / editable / onRate,
+,,,,,
+BOOKING COMPONENTS,,,,,
+GuestSelector,Adults/children counter,Booking,guests / pricing / onChange,
+CustomerForm,Contact details,Booking,values / errors / onChange,
+BookingSummary,Order review,Booking / Confirmation,booking / editable,
+BookingCard,Booking preview,My Bookings / Admin,booking / onPress / actions,
+StatusBadge,Status indicator,Bookings,status / type,
+,,,,,
+FORM COMPONENTS,,,,,
+TextInput,Text input field,Multiple,label / value / error / onChange,
+SelectInput,Dropdown select,Multiple,label / options / value / onChange,
+DatePicker,Date selection,Multiple,value / minDate / maxDate / onChange,
+DateRangePicker,Date range,Filters / Schedules,startDate / endDate / onChange,
+Checkbox,Checkbox input,Multiple,label / checked / onChange,
+RadioGroup,Radio buttons,Filters,options / value / onChange,
+RangeSlider,Min-max slider,Price filter,min / max / values / onChange,
+SearchInput,Search with autocomplete,Listing / Admin,value / suggestions / onSearch,
+ImageUploader,Image upload,Admin,images / maxCount / onUpload,
+RichTextEditor,HTML editor,Admin,content / onChange,
+,,,,,
+FILTER COMPONENTS,,,,,
+FilterDrawer,Mobile filter panel,Listing,filters / onApply / onClear,
+FilterChip,Active filter tag,Listing,label / onRemove,
+CategoryFilter,Category checkboxes,Listing,categories / selected / onChange,
+SortDropdown,Sort options,Listing,options / value / onChange,
+,,,,,
+PAYMENT COMPONENTS,,,,,
+StripeCardForm,Card input,Payment,onReady / onSubmit,
+PaymentMethodSelector,Payment options,Payment,methods / selected / onChange,
+ApplePayButton,Apple Pay,Payment,onPress / enabled,
+GooglePayButton,Google Pay,Payment,onPress / enabled,
+,,,,,
+FEEDBACK COMPONENTS,,,,,
+LoadingSpinner,Loading indicator,Multiple,size / color,
+EmptyState,No results,Multiple,icon / title / message / action,
+ErrorMessage,Error display,Multiple,message / onRetry,
+SuccessMessage,Success feedback,Multiple,message / onDismiss,
+Toast,Toast notification,Global,type / message / duration,
+Modal,Modal dialog,Multiple,visible / title / children / onClose,
+ConfirmDialog,Confirmation,Multiple,title / message / onConfirm / onCancel,
+,,,,,
+ADMIN COMPONENTS,,,,,
+DataTable,Admin tables,Admin,columns / data / pagination / actions,
+StatsCard,Dashboard stat,Dashboard,title / value / change / icon,
+Chart,Data visualization,Dashboard,type / data / options,
+ActionMenu,Row actions,Admin tables,items / onSelect,
+BulkActions,Multi-select actions,Admin tables,selected / actions / onAction,
+,,,,,
+LAYOUT COMPONENTS,,,,,
+Container,Content wrapper,All,children / padding,
+Card,Card container,Multiple,children / onPress / elevation,
+Section,Section with header,Multiple,title / children / action,
+Divider,Visual separator,Multiple,margin,
+Spacer,Spacing component,Multiple,size,
+,,,,,
+TOTAL COMPONENTS: 60+,,,,,

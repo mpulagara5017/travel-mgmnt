@@ -1,0 +1,123 @@
+TOUR & EVENT MANAGEMENT MVP - API ENDPOINTS
+,,,,,,
+Module,Method,Endpoint,Description,Auth Required,Request Body,Response
+,,,,,,
+TOURS - PUBLIC,,,,,,
+,GET,/api/tours,Get tours list with filters,No,Query params: q/categories/price/date/sort/page,Paginated tour list
+,GET,/api/tours/featured,Get featured tours,No,Query: count (default 6),Array of featured tours
+,GET,/api/tours/search,Search tours with autocomplete,No,Query: q (search term),Search suggestions
+,GET,/api/tours/{id},Get tour by ID,No,-,Tour details
+,GET,/api/tours/{slug},Get tour by slug,No,-,Tour details
+,GET,/api/tours/{id}/availability,Get availability calendar,No,Query: month (YYYY-MM),Calendar data
+,GET,/api/tours/{id}/reviews,Get tour reviews,No,Query: page/pageSize,Paginated reviews
+,GET,/api/tours/filter-options,Get filter options,No,-,Categories/locations/languages
+,,,,,,
+TOURS - ADMIN,,,,,,
+,GET,/api/admin/tours,Get all tours (admin),Yes (Admin),"Query: q/status/page",Paginated tour list
+,GET,/api/admin/tours/{id},Get tour details (admin),Yes (Admin),-,Full tour details
+,POST,/api/admin/tours,Create new tour,Yes (Admin),Tour creation DTO,Created tour
+,PUT,/api/admin/tours/{id},Update tour,Yes (Admin),Tour update DTO,Updated tour
+,DELETE,/api/admin/tours/{id},Delete tour,Yes (Admin),-,Success status
+,POST,/api/admin/tours/{id}/images,Upload tour images,Yes (Admin),FormData with images,Image URLs
+,DELETE,/api/admin/tours/{id}/images/{imageId},Delete tour image,Yes (Admin),-,Success status
+,PUT,/api/admin/tours/{id}/featured,Toggle featured status,Yes (Admin),{ isFeatured: boolean },Updated tour
+,,,,,,
+SCHEDULES - ADMIN,,,,,,
+,GET,/api/admin/schedules,Get all schedules,Yes (Admin),"Query: tourId/date/status",Schedule list
+,GET,/api/admin/schedules/{id},Get schedule details,Yes (Admin),-,Schedule details
+,POST,/api/admin/schedules,Create schedule,Yes (Admin),Schedule DTO,Created schedule
+,POST,/api/admin/schedules/bulk,Bulk create schedules,Yes (Admin),Bulk schedule DTO,Created schedules
+,PUT,/api/admin/schedules/{id},Update schedule,Yes (Admin),Schedule update DTO,Updated schedule
+,DELETE,/api/admin/schedules/{id},Delete schedule,Yes (Admin),-,Success status
+,,,,,,
+BOOKINGS - PUBLIC,,,,,,
+,POST,/api/bookings/calculate,Calculate booking price,No,{ scheduleId/adults/children/infants },Price breakdown
+,POST,/api/bookings,Create booking,No,Booking creation DTO,Booking with payment intent
+,GET,/api/bookings/{reference},Get booking by reference,No,-,Booking details
+,POST,/api/bookings/{id}/confirm,Confirm booking,No,{ paymentIntentId },Confirmed booking
+,POST,/api/bookings/{id}/cancel,Cancel booking,Yes (Customer),{ reason },Cancelled booking
+,,,,,,
+BOOKINGS - ADMIN,,,,,,
+,GET,/api/admin/bookings,Get all bookings,Yes (Admin),"Query: status/tour/date/page",Paginated bookings
+,GET,/api/admin/bookings/{id},Get booking details,Yes (Admin),-,Full booking details
+,PUT,/api/admin/bookings/{id},Update booking,Yes (Admin),Booking update DTO,Updated booking
+,POST,/api/admin/bookings/{id}/refund,Process refund,Yes (Admin),{ amount/reason },Refund result
+,POST,/api/admin/bookings/{id}/resend-confirmation,Resend confirmation,Yes (Admin),-,Success status
+,GET,/api/admin/bookings/export,Export bookings,Yes (Admin),Query: format/dateRange,CSV/PDF file
+,,,,,,
+PAYMENTS,,,,,,
+,POST,/api/payments/create-intent,Create payment intent,No,{ bookingId/amount },Client secret
+,POST,/api/webhooks/stripe,Stripe webhook handler,No (Stripe signature),Stripe event,200 OK
+,GET,/api/admin/payments,Get payment history,Yes (Admin),Query: status/date,Payment list
+,GET,/api/admin/payments/{id},Get payment details,Yes (Admin),-,Payment details
+,,,,,,
+CUSTOMERS - ADMIN,,,,,,
+,GET,/api/admin/customers,Get all customers,Yes (Admin),Query: q/page,Paginated customers
+,GET,/api/admin/customers/{id},Get customer details,Yes (Admin),-,Customer with bookings
+,PUT,/api/admin/customers/{id},Update customer,Yes (Admin),Customer update DTO,Updated customer
+,GET,/api/admin/customers/{id}/bookings,Get customer bookings,Yes (Admin),Query: page,Customer bookings
+,,,,,,
+CONTENT - PUBLIC,,,,,,
+,GET,/api/content/homepage,Get homepage content,No,-,Banners/featured/sections
+,GET,/api/content/banners,Get hero banners,No,-,Active banners
+,,,,,,
+CONTENT - ADMIN,,,,,,
+,GET,/api/admin/banners,Get all banners,Yes (Admin),-,All banners
+,POST,/api/admin/banners,Create banner,Yes (Admin),Banner DTO,Created banner
+,PUT,/api/admin/banners/{id},Update banner,Yes (Admin),Banner update DTO,Updated banner
+,DELETE,/api/admin/banners/{id},Delete banner,Yes (Admin),-,Success status
+,PUT,/api/admin/banners/reorder,Reorder banners,Yes (Admin),{ orderedIds: [] },Success status
+,,,,,,
+INQUIRIES - PUBLIC,,,,,,
+,POST,/api/inquiries,Submit contact form,No,Inquiry DTO,Success message
+,,,,,,
+INQUIRIES - ADMIN,,,,,,
+,GET,/api/admin/inquiries,Get all inquiries,Yes (Admin),Query: status/page,Paginated inquiries
+,GET,/api/admin/inquiries/{id},Get inquiry details,Yes (Admin),-,Inquiry details
+,PUT,/api/admin/inquiries/{id},Update inquiry status,Yes (Admin),{ status },Updated inquiry
+,POST,/api/admin/inquiries/{id}/reply,Reply to inquiry,Yes (Admin),{ message },Success status
+,,,,,,
+AUTHENTICATION,,,,,,
+,POST,/api/auth/register,Register new user,No,{ email/password/name },User + token
+,POST,/api/auth/login,Login user,No,{ email/password },User + token
+,POST,/api/auth/logout,Logout user,Yes,-,Success status
+,POST,/api/auth/refresh-token,Refresh JWT token,Yes,{ refreshToken },New tokens
+,POST,/api/auth/forgot-password,Request password reset,No,{ email },Success message
+,POST,/api/auth/reset-password,Reset password,No,{ token/newPassword },Success status
+,GET,/api/auth/me,Get current user,Yes,-,User profile
+,PUT,/api/auth/me,Update profile,Yes,Profile update DTO,Updated profile
+,POST,/api/auth/change-password,Change password,Yes,{ current/new },Success status
+,,,,,,
+SOCIAL AUTH,,,,,,
+,GET,/api/auth/google,Google OAuth redirect,No,-,Redirect to Google
+,GET,/api/auth/google/callback,Google OAuth callback,No,Query: code,User + token
+,GET,/api/auth/facebook,Facebook OAuth redirect,No,-,Redirect to Facebook
+,GET,/api/auth/facebook/callback,Facebook OAuth callback,No,Query: code,User + token
+,,,,,,
+ADMIN AUTH,,,,,,
+,POST,/api/admin/auth/login,Admin login,No,{ email/password },Admin + token
+,POST,/api/admin/auth/mfa/setup,Setup MFA,Yes (Admin),-,QR code URI
+,POST,/api/admin/auth/mfa/verify,Verify MFA code,Yes (Admin),{ code },Success status
+,POST,/api/admin/auth/mfa/disable,Disable MFA,Yes (Admin),{ code },Success status
+,,,,,,
+CATEGORIES - ADMIN,,,,,,
+,GET,/api/admin/categories,Get all categories,Yes (Admin),-,Category list
+,POST,/api/admin/categories,Create category,Yes (Admin),Category DTO,Created category
+,PUT,/api/admin/categories/{id},Update category,Yes (Admin),Category update DTO,Updated category
+,DELETE,/api/admin/categories/{id},Delete category,Yes (Admin),-,Success status
+,,,,,,
+LOCATIONS - ADMIN,,,,,,
+,GET,/api/admin/locations,Get all locations,Yes (Admin),-,Location list
+,POST,/api/admin/locations,Create location,Yes (Admin),Location DTO,Created location
+,PUT,/api/admin/locations/{id},Update location,Yes (Admin),Location update DTO,Updated location
+,DELETE,/api/admin/locations/{id},Delete location,Yes (Admin),-,Success status
+,,,,,,
+DASHBOARD - ADMIN,,,,,,
+,GET,/api/admin/dashboard/stats,Get dashboard statistics,Yes (Admin),Query: period,Stats object
+,GET,/api/admin/dashboard/bookings-today,Today's bookings,Yes (Admin),-,Booking list
+,GET,/api/admin/dashboard/revenue,Revenue summary,Yes (Admin),Query: period,Revenue data
+,GET,/api/admin/dashboard/popular-tours,Popular tours,Yes (Admin),Query: limit,Tour list
+,,,,,,
+NEWSLETTER,,,,,,
+,POST,/api/newsletter/subscribe,Subscribe to newsletter,No,{ email },Success message
+,POST,/api/newsletter/unsubscribe,Unsubscribe,No,{ email/token },Success message

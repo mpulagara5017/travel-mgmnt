@@ -1,0 +1,176 @@
+TOUR & EVENT MANAGEMENT MVP - PROJECT TIMELINE & ESTIMATION
+,,,,,,
+TIMELINE OVERVIEW,,,,,,
+Phase,Duration,Start Week,End Week,Deliverables,Dependencies
+Project Setup & Architecture,1 week,Week 1,Week 1,Solution structure / DB setup / CI-CD,None
+Core Backend Development,3 weeks,Week 2,Week 4,APIs / Services / Database,Phase 1
+Frontend Development,4 weeks,Week 3,Week 6,React Native app / All screens,Phase 1
+Payment Integration,1 week,Week 5,Week 5,Stripe integration / Webhooks,Phase 2
+Admin Panel,2 weeks,Week 5,Week 6,Dashboard / Management screens,Phase 2
+Notifications,1 week,Week 6,Week 6,Email / WhatsApp / Push,Phase 2
+Testing & QA,2 weeks,Week 7,Week 8,Unit / Integration / E2E tests,All phases
+Bug Fixes & Polish,1 week,Week 9,Week 9,Bug fixes / Performance,Phase 7
+Deployment & Launch,1 week,Week 10,Week 10,Production deployment,All phases
+Buffer,2 weeks,Week 11,Week 12,Contingency / Additional fixes,As needed
+,,,,,,
+TOTAL DURATION: 10-12 WEEKS,,,,,,
+,,,,,,
+DETAILED SPRINT BREAKDOWN,,,,,,
+Sprint,Week,Tasks,Effort (Days),Owner,Status
+,,,,,,
+SPRINT 1 - FOUNDATION,,,,,,
+Sprint 1,Week 1,Solution architecture setup,2,Backend Dev,Pending
+Sprint 1,Week 1,PostgreSQL database setup,1,Backend Dev,Pending
+Sprint 1,Week 1,Entity Framework configuration,1,Backend Dev,Pending
+Sprint 1,Week 1,ASP.NET Identity setup,1,Backend Dev,Pending
+Sprint 1,Week 1,CI/CD pipeline setup,1,DevOps,Pending
+Sprint 1,Week 1,React Native project setup,1,Frontend Dev,Pending
+Sprint 1,Week 1,Tailwind CSS configuration,0.5,Frontend Dev,Pending
+Sprint 1,Week 1,Navigation structure,0.5,Frontend Dev,Pending
+,,,,,,
+SPRINT 2-3 - CORE FEATURES,,,,,,
+Sprint 2,Week 2-3,Tour entity & repository,2,Backend Dev,Pending
+Sprint 2,Week 2-3,Category/Location management,1,Backend Dev,Pending
+Sprint 2,Week 2-3,Tour CRUD APIs,2,Backend Dev,Pending
+Sprint 2,Week 2-3,Search & filter APIs,2,Backend Dev,Pending
+Sprint 2,Week 2-3,Schedule & availability APIs,2,Backend Dev,Pending
+Sprint 2,Week 2-3,Image upload service,1,Backend Dev,Pending
+Sprint 3,Week 3-4,Home screen UI,2,Frontend Dev,Pending
+Sprint 3,Week 3-4,Tour listing screen,3,Frontend Dev,Pending
+Sprint 3,Week 3-4,Filter components,2,Frontend Dev,Pending
+Sprint 3,Week 3-4,Tour details screen,3,Frontend Dev,Pending
+Sprint 3,Week 3-4,Image gallery component,1,Frontend Dev,Pending
+Sprint 3,Week 3-4,Availability calendar,2,Frontend Dev,Pending
+,,,,,,
+SPRINT 4 - BOOKING SYSTEM,,,,,,
+Sprint 4,Week 4-5,Booking entity & service,2,Backend Dev,Pending
+Sprint 4,Week 4-5,Price calculation service,2,Backend Dev,Pending
+Sprint 4,Week 4-5,Customer management,1,Backend Dev,Pending
+Sprint 4,Week 4-5,Booking APIs,2,Backend Dev,Pending
+Sprint 4,Week 4-5,Booking flow screens,3,Frontend Dev,Pending
+Sprint 4,Week 4-5,Guest selection component,1,Frontend Dev,Pending
+Sprint 4,Week 4-5,Customer form component,1,Frontend Dev,Pending
+Sprint 4,Week 4-5,Price breakdown component,1,Frontend Dev,Pending
+,,,,,,
+SPRINT 5 - PAYMENTS,,,,,,
+Sprint 5,Week 5-6,Stripe integration setup,1,Backend Dev,Pending
+Sprint 5,Week 5-6,Payment intent creation,1,Backend Dev,Pending
+Sprint 5,Week 5-6,Webhook handling,2,Backend Dev,Pending
+Sprint 5,Week 5-6,Refund processing,1,Backend Dev,Pending
+Sprint 5,Week 5-6,Stripe React Native setup,1,Frontend Dev,Pending
+Sprint 5,Week 5-6,Payment screen UI,2,Frontend Dev,Pending
+Sprint 5,Week 5-6,Confirmation screen,1,Frontend Dev,Pending
+,,,,,,
+SPRINT 6 - ADMIN PANEL,,,,,,
+Sprint 6,Week 5-6,Admin authentication,1,Backend Dev,Pending
+Sprint 6,Week 5-6,Dashboard APIs,1,Backend Dev,Pending
+Sprint 6,Week 5-6,Admin booking APIs,1,Backend Dev,Pending
+Sprint 6,Week 5-6,Content management APIs,1,Backend Dev,Pending
+Sprint 6,Week 5-6,Admin dashboard screen,2,Frontend Dev,Pending
+Sprint 6,Week 5-6,Tour management screens,3,Frontend Dev,Pending
+Sprint 6,Week 5-6,Booking management screens,2,Frontend Dev,Pending
+Sprint 6,Week 5-6,Schedule management,2,Frontend Dev,Pending
+Sprint 6,Week 5-6,Content management screens,1,Frontend Dev,Pending
+,,,,,,
+SPRINT 7 - NOTIFICATIONS,,,,,,
+Sprint 7,Week 6,SendGrid integration,1,Backend Dev,Pending
+Sprint 7,Week 6,Email templates,1,Backend Dev,Pending
+Sprint 7,Week 6,Twilio WhatsApp setup,1,Backend Dev,Pending
+Sprint 7,Week 6,Push notification setup,1,Backend Dev,Pending
+Sprint 7,Week 6,Notification service,1,Backend Dev,Pending
+Sprint 7,Week 6,Contact form implementation,1,Frontend Dev,Pending
+,,,,,,
+SPRINT 8-9 - TESTING & QA,,,,,,
+Sprint 8,Week 7-8,Unit tests - Backend,3,Backend Dev,Pending
+Sprint 8,Week 7-8,Unit tests - Frontend,2,Frontend Dev,Pending
+Sprint 8,Week 7-8,Integration tests,2,Backend Dev,Pending
+Sprint 8,Week 7-8,E2E tests,2,QA,Pending
+Sprint 9,Week 9,Bug fixes,3,All,Pending
+Sprint 9,Week 9,Performance optimization,2,All,Pending
+Sprint 9,Week 9,Security review,1,Backend Dev,Pending
+,,,,,,
+SPRINT 10 - DEPLOYMENT,,,,,,
+Sprint 10,Week 10,Azure infrastructure setup,1,DevOps,Pending
+Sprint 10,Week 10,Production deployment,1,DevOps,Pending
+Sprint 10,Week 10,SSL & domain setup,0.5,DevOps,Pending
+Sprint 10,Week 10,Monitoring setup,0.5,DevOps,Pending
+Sprint 10,Week 10,App store submission,1,Frontend Dev,Pending
+Sprint 10,Week 10,Go-live checklist,1,All,Pending
+,,,,,,
+,,,,,,
+EFFORT SUMMARY BY MODULE,,,,,,
+Module,Backend (Days),Frontend (Days),Total (Days),Percentage
+Project Setup,6,3,9,6%
+Tours & Search,9,13,22,14%
+Booking System,7,6,13,8%
+Payment Integration,5,4,9,6%
+Notifications,5,1,6,4%
+Admin Panel,4,10,14,9%
+Authentication,3,3,6,4%
+Testing & QA,8,7,15,10%
+Bug Fixes,5,5,10,6%
+Deployment,2,2,4,3%
+Buffer,10,10,20,13%
+TOTAL,64,64,128,100%
+,,,,,,
+,,,,,,
+RESOURCE ALLOCATION,,,,,,
+Role,Count,Weeks,Total Hours,Responsibilities
+Senior .NET Developer,1,10,400,Backend APIs / Database / Integration
+React Native Developer,1,10,400,Mobile app / All screens / Components
+DevOps Engineer,0.5,4,80,CI-CD / Azure / Deployment
+QA Engineer,0.5,3,60,Testing / Bug verification
+Project Manager,0.25,10,100,Coordination / Client communication
+,,,,,,
+TOTAL TEAM: 2 Full-time + 1 Part-time,,,,,,
+,,,,,,
+,,,,,,
+COST ESTIMATION,,,,,,
+Category,Item,Monthly Cost,10-Week Cost,Notes
+,,,,,,
+DEVELOPMENT COSTS,,,,,,
+,Senior .NET Developer,$8000-12000,$20000-30000,Rate varies by region
+,React Native Developer,$7000-10000,$17500-25000,Rate varies by region
+,DevOps Engineer (part-time),$2000-3000,$5000-7500,40% allocation
+,QA Engineer (part-time),$1500-2500,$3750-6250,30% allocation
+,Project Management,$1500-2500,$3750-6250,25% allocation
+,DEVELOPMENT SUBTOTAL,,$50000-75000,
+,,,,,,
+INFRASTRUCTURE (Development),,,,,,
+,Azure App Service (Dev),$50/month,$125,Basic tier
+,Azure PostgreSQL (Dev),$50/month,$125,Basic tier
+,Azure Storage,$10/month,$25,Minimal usage
+,Stripe (Test),$0,$0,Free in test mode
+,SendGrid (Free),$0,$0,100 emails/day free
+,INFRASTRUCTURE SUBTOTAL,,$275,
+,,,,,,
+THIRD-PARTY SERVICES (Annual),,,,,,
+,Apple Developer Account,$99/year,$99,Required for iOS
+,Google Play Developer,$25 one-time,$25,Required for Android
+,Domain Name,$15/year,$15,
+,SSL Certificate,$0,$0,Free with Azure
+,THIRD-PARTY SUBTOTAL,,$139,
+,,,,,,
+TOTAL DEVELOPMENT COST,,$50000-75000,Excluding ongoing costs
+,,,,,,
+,,,,,,
+MONTHLY OPERATING COSTS (Post-Launch),,,,,,
+Service,Tier,Monthly Cost,Annual Cost,Notes
+Azure App Service,Standard S1,$70,$840,Production web hosting
+Azure PostgreSQL,General Purpose,$100,$1200,4 vCores recommended
+Azure Blob Storage,Standard,$20,$240,Images/files
+Azure CDN,Standard,$25,$300,Content delivery
+Azure Redis Cache,Basic,$16,$192,Caching
+Application Insights,Free tier,$0,$0,5GB/month free
+Stripe,Per transaction,2.9% + $0.30,Variable,$29 per $1000
+SendGrid,Essentials,$20,$240,50k emails/month
+Twilio WhatsApp,Per message,$0.005-0.05,Variable,Per message
+Push Notifications,Firebase free,$0,$0,Free tier sufficient
+MONTHLY TOTAL,,$250-350,$3000-4200,Excluding Stripe fees
+,,,,,,
+,,,,,,
+MAINTENANCE OPTIONS,,,,,,
+Option,Hours/Month,Monthly Cost,Coverage
+Basic Support,10 hours,$1000-1500,Bug fixes / Monitoring
+Standard Support,20 hours,$2000-3000,Bug fixes / Minor features / Updates
+Premium Support,40 hours,$4000-6000,Full support / Features / Optimization

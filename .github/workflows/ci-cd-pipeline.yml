@@ -1,0 +1,251 @@
+name: CI/CD Pipeline - Build, Test & Deploy
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+    branches:
+      - main
+      - develop
+
+env:
+  ACR_NAME: youracrname
+  ACR_LOGIN_SERVER: youracrname.azurecr.io
+  AKS_CLUSTER_NAME: travel-mgmt-aks
+  AKS_RESOURCE_GROUP: travel-mgmt-rg
+  NAMESPACE: travel-mgmt
+
+jobs:
+  # Job 1: Build and Test Frontend (Next.js)
+  build-frontend-nextjs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+          cache-dependency-path: nextjs-frontend/package-lock.json
+
+      - name: Install dependencies
+        working-directory: ./nextjs-frontend
+        run: npm ci
+
+      - name: Run linter
+        working-directory: ./nextjs-frontend
+        run: npm run lint
+
+      - name: Build Next.js application
+        working-directory: ./nextjs-frontend
+        run: npm run build
+
+      - name: Run tests
+        working-directory: ./nextjs-frontend
+        run: npm test -- --passWithNoTests
+
+  # Job 2: Build and Test Backend API
+  build-backend-api:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore dependencies
+        working-directory: ./backend
+        run: dotnet restore
+
+      - name: Build
+        working-directory: ./backend
+        run: dotnet build --configuration Release --no-restore
+
+      - name: Run unit tests
+        working-directory: ./backend
+        run: dotnet test --no-build --configuration Release --verbosity normal
+
+  # Job 3: Build and Push Docker Images
+  build-and-push-images:
+    needs: [build-frontend-nextjs, build-backend-api]
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Login to Azure Container Registry
+        uses: azure/docker-login@v1
+        with:
+          login-server: ${{ env.ACR_LOGIN_SERVER }}
+          username: ${{ secrets.ACR_USERNAME }}
+          password: ${{ secrets.ACR_PASSWORD }}
+
+      - name: Build and push Next.js frontend image
+        run: |
+          docker build -t ${{ env.ACR_LOGIN_SERVER }}/travel-frontend-nextjs:${{ github.sha }} \
+            -t ${{ env.ACR_LOGIN_SERVER }}/travel-frontend-nextjs:latest \
+            ./nextjs-frontend
+          docker push ${{ env.ACR_LOGIN_SERVER }}/travel-frontend-nextjs:${{ github.sha }}
+          docker push ${{ env.ACR_LOGIN_SERVER }}/travel-frontend-nextjs:latest
+
+      - name: Build and push React frontend image
+        run: |
+          docker build -t ${{ env.ACR_LOGIN_SERVER }}/travel-frontend-react:${{ github.sha }} \
+            -t ${{ env.ACR_LOGIN_SERVER }}/travel-frontend-react:latest \
+            ./frontend
+          docker push ${{ env.ACR_LOGIN_SERVER }}/travel-frontend-react:${{ github.sha }}
+          docker push ${{ env.ACR_LOGIN_SERVER }}/travel-frontend-react:latest
+
+      - name: Build and push backend API image
+        run: |
+          docker build -t ${{ env.ACR_LOGIN_SERVER }}/travel-backend-api:${{ github.sha }} \
+            -t ${{ env.ACR_LOGIN_SERVER }}/travel-backend-api:latest \
+            ./backend
+          docker push ${{ env.ACR_LOGIN_SERVER }}/travel-backend-api:${{ github.sha }}
+          docker push ${{ env.ACR_LOGIN_SERVER }}/travel-backend-api:latest
+
+  # Job 4: Deploy to Kubernetes (Staging)
+  deploy-staging:
+    needs: build-and-push-images
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/develop'
+    environment:
+      name: staging
+      url: https://staging.travelapp.com
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Azure Login
+        uses: azure/login@v1
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Set AKS context
+        uses: azure/aks-set-context@v3
+        with:
+          cluster-name: ${{ env.AKS_CLUSTER_NAME }}
+          resource-group: ${{ env.AKS_RESOURCE_GROUP }}
+
+      - name: Create namespace if not exists
+        run: |
+          kubectl create namespace ${{ env.NAMESPACE }}-staging --dry-run=client -o yaml | kubectl apply -f -
+
+      - name: Create ACR secret
+        run: |
+          kubectl create secret docker-registry acr-secret \
+            --docker-server=${{ env.ACR_LOGIN_SERVER }} \
+            --docker-username=${{ secrets.ACR_USERNAME }} \
+            --docker-password=${{ secrets.ACR_PASSWORD }} \
+            --namespace=${{ env.NAMESPACE }}-staging \
+            --dry-run=client -o yaml | kubectl apply -f -
+
+      - name: Deploy to AKS staging
+        run: |
+          # Update image tags in deployment files
+          sed -i "s|<your-acr>|${{ env.ACR_NAME }}|g" k8s/deployments/*.yaml
+          sed -i "s|:latest|:${{ github.sha }}|g" k8s/deployments/*.yaml
+
+          # Apply Kubernetes manifests
+          kubectl apply -f k8s/namespace.yaml
+          kubectl apply -f k8s/configmap.yaml
+          kubectl apply -f k8s/secrets.yaml
+          kubectl apply -f k8s/persistent-volumes.yaml
+          kubectl apply -f k8s/deployments/
+          kubectl apply -f k8s/services/
+          kubectl apply -f k8s/ingress.yaml
+          kubectl apply -f k8s/hpa.yaml
+
+      - name: Verify deployment
+        run: |
+          kubectl rollout status deployment/backend-api -n ${{ env.NAMESPACE }}-staging
+          kubectl rollout status deployment/frontend-nextjs -n ${{ env.NAMESPACE }}-staging
+          kubectl get pods -n ${{ env.NAMESPACE }}-staging
+
+  # Job 5: Deploy to Kubernetes (Production)
+  deploy-production:
+    needs: build-and-push-images
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    environment:
+      name: production
+      url: https://travelapp.com
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Azure Login
+        uses: azure/login@v1
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Set AKS context
+        uses: azure/aks-set-context@v3
+        with:
+          cluster-name: ${{ env.AKS_CLUSTER_NAME }}
+          resource-group: ${{ env.AKS_RESOURCE_GROUP }}
+
+      - name: Create namespace if not exists
+        run: |
+          kubectl create namespace ${{ env.NAMESPACE }} --dry-run=client -o yaml | kubectl apply -f -
+
+      - name: Create ACR secret
+        run: |
+          kubectl create secret docker-registry acr-secret \
+            --docker-server=${{ env.ACR_LOGIN_SERVER }} \
+            --docker-username=${{ secrets.ACR_USERNAME }} \
+            --docker-password=${{ secrets.ACR_PASSWORD }} \
+            --namespace=${{ env.NAMESPACE }} \
+            --dry-run=client -o yaml | kubectl apply -f -
+
+      - name: Deploy to AKS production
+        run: |
+          # Update image tags
+          sed -i "s|<your-acr>|${{ env.ACR_NAME }}|g" k8s/deployments/*.yaml
+          sed -i "s|:latest|:${{ github.sha }}|g" k8s/deployments/*.yaml
+
+          # Apply manifests
+          kubectl apply -f k8s/ -R
+
+      - name: Verify deployment
+        run: |
+          kubectl rollout status deployment/backend-api -n ${{ env.NAMESPACE }}
+          kubectl rollout status deployment/frontend-nextjs -n ${{ env.NAMESPACE }}
+          kubectl get pods -n ${{ env.NAMESPACE }}
+
+      - name: Run smoke tests
+        run: |
+          # Wait for services to be ready
+          sleep 30
+
+          # Test API health endpoint
+          kubectl run curl-test --image=curlimages/curl:latest --rm -i --restart=Never \
+            -- curl -f http://backend-api-service.travel-mgmt.svc.cluster.local:5000/health
+
+  # Job 6: Security Scanning
+  security-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          format: 'sarif'
+          output: 'trivy-results.sarif'
+
+      - name: Upload Trivy results to GitHub Security
+        uses: github/codeql-action/upload-sarif@v2
+        with:
+          sarif_file: 'trivy-results.sarif'
